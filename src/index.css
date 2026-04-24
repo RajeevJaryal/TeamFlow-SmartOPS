@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html, body, #root { min-height: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at top left, rgba(124, 92, 252, 0.22), transparent 34rem),
+      radial-gradient(circle at top right, rgba(46, 204, 113, 0.12), transparent 28rem),
+      #050610;
+    color: #E8E9EE;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: rgba(124, 92, 252, 0.45); color: white; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #3E4257; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #7C5CFC; }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl shadow-2xl shadow-black/20;
+  }
+
+  .card {
+    @apply glass-panel rounded-3xl;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-white/[0.07] hover:shadow-accent/10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-accent px-4 py-2.5 text-sm font-semibold text-white
+    shadow-lg shadow-accent/20 transition-all duration-200 hover:bg-accent-light active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold text-ink-200
+    transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-95;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04]
+    text-ink-300 transition-all duration-200 hover:border-accent/40 hover:bg-accent/10 hover:text-white active:scale-95;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-white/10 bg-ink-900/60 px-4 py-3 text-sm text-ink-50 outline-none
+    placeholder:text-ink-500 transition-all focus:border-accent/60 focus:ring-4 focus:ring-accent/10;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold capitalize tracking-wide;
+  }
+
+  .page-shell {
+    @apply mx-auto w-full max-w-7xl space-y-6;
+  }
+
+  .page-header {
+    @apply flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between;
+  }
+
+  .section-title {
+    @apply font-display text-xl font-bold text-white sm:text-2xl;
+  }
+
+  .section-sub {
+    @apply mt-1 text-sm text-ink-400;
+  }
+}
